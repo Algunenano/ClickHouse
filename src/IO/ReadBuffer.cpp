@@ -83,6 +83,13 @@ void ReadBuffer::readBigStrict(char * to, size_t n)
 
 NO_INLINE bool ReadBufferFastPath::refill()
 {
+    if (never_refills)
+    {
+        bytes += offset();
+        working_buffer = Buffer(pos, pos);
+        return false;
+    }
+
     return static_cast<ReadBuffer &>(*this).next();
 }
 
