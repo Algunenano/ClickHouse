@@ -57,6 +57,9 @@ public:
 
 private:
     friend class ReadBufferFromMemoryHelper<ReadBufferFromMemory>;
+
+    /// `final`: `never_refills` makes `refill` skip `nextImpl`, so a subclass must not override it.
+    bool nextImpl() final { return false; }
 };
 
 class ReadBufferFromMemoryFileBase : public ReadBufferFromFileBase, private ReadBufferFromMemoryHelper<ReadBufferFromMemoryFileBase>
