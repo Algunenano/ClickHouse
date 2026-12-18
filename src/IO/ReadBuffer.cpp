@@ -85,6 +85,9 @@ NO_INLINE bool ReadBufferFastPath::refill()
 {
     if (never_refills)
     {
+        chassert(!hasPendingData());
+        chassert(!canceled, "ReadBuffer is canceled. Can't read from it.");
+
         bytes += offset();
         working_buffer = Buffer(pos, pos);
         return false;
