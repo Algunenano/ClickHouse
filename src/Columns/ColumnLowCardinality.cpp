@@ -99,7 +99,9 @@ namespace
         T zero_pos_value = index[0];
         index[0] = 0;
         T cur_pos = 0;
-        for (size_t i = 1; i < size; ++i)
+        /// The 64-byte alignment keeps the loop in two uop cache windows: with the default 32-byte one, it could
+        /// span three depending on the layout, which made `toBool` of `LowCardinality` 18% slower on Sapphire Rapids.
+        [[clang::code_align(64)]] for (size_t i = 1; i < size; ++i)
         {
             T val = index[i];
             if (val != zero_pos_value && map[val] == 0)
